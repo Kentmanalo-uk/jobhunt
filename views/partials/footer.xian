@@ -1,0 +1,10 @@
+<footer class="mt-8 py-6 text-center text-gray-500">
+  <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="text-center md:text-left text-white/90 text-base md:text-sm drop-shadow-md">
+      2025 XianFire Framework
+    </div>
+    <div class="text-white/90 text-base md:text-sm drop-shadow-md">
+      Built with ❤️ at Mindoro State University
+    </div>
+  </div>
+</footer>

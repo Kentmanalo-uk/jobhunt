@@ -1,0 +1,89 @@
+{{> head }}
+<div 
+  class="fixed inset-0 -z-10"
+  style="
+    background-image: linear-gradient(135deg, rgba(27, 107, 58, 0.6), rgba(45, 143, 79, 0.6)), url('/images/OrientalMindoro.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    transform: scale(1.1);
+  "
+></div>
+<div class="fixed inset-0 -z-10 bg-black/30"></div>
+<section class="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 pt-24">
+  <div class="w-full max-w-md">
+    
+    <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 sm:p-10 shadow-2xl">
+      
+      <div class="space-y-6">
+        
+        <div class="text-center">
+          <h2 class="text-3xl font-bold text-white mb-2 drop-shadow-lg">
+            Login to Your Account
+          </h2>
+          <p class="text-white/80 text-sm sm:text-base drop-shadow-md">
+            Access your jobseeker or employer account
+          </p>
+        </div>
+        {{#if message}}
+        <div class="p-3 rounded-xl text-center {{#if success}}bg-green-500/20 border border-green-400/30 text-green-300{{else}}bg-red-500/20 border border-red-400/30 text-red-300{{/if}}">
+          {{message}}
+        </div>
+        {{/if}}
+        <form action="/login" method="POST" class="space-y-5">
+          <div>
+            <label class="block text-white text-sm font-semibold mb-2 drop-shadow-md">
+              Email Address
+            </label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 transform -translate-y-1/2">
+                <img src="/icons/email.png" alt="Email" class="w-5 h-5 filter brightness-100 invert">
+              </span>
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter your email address"
+                class="w-full pl-12 pr-4 py-3 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/15 backdrop-blur-lg border border-white/20 shadow-lg font-medium transition-all duration-300"
+                required
+              />
+            </div>
+          </div>
+          <div>
+            <label class="block text-white text-sm font-semibold mb-2 drop-shadow-md">
+              Password
+            </label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 transform -translate-y-1/2">
+                <img src="/icons/password.png" alt="Password" class="w-5 h-5 filter brightness-0 invert">
+              </span>
+              <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                class="w-full pl-12 pr-4 py-3 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/15 backdrop-blur-lg border border-white/20 shadow-lg font-medium transition-all duration-300"
+                required
+              />
+            </div>
+          </div>
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-xl hover:shadow-2xl hover:scale-[1.02] duration-300 text-base"
+            >
+              Login
+            </button>
+          </div>
+
+          <!-- register-->
+          <div class="text-center pt-2 space-y-2">
+            <a href="/register" class="text-blue-300 hover:text-blue-200 block">Don't have an account? Register as Jobseeker</a>
+            <a href="/empr" class="text-green-300 hover:text-green-200 block">Are you an employer? Register here</a>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{{> footer }}

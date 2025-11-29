@@ -1,0 +1,865 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Dashboard - Job Hunt Oriental Mindoro</title>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .glass-sidebar { background: rgba(15, 26, 18, 0.8); backdrop-filter: blur(10px); }
+      .glass-header { background: rgba(15, 26, 18, 0.6); backdrop-filter: blur(10px); }
+      .glass-card { background: rgba(15, 26, 18, 0.7); backdrop-filter: blur(10px); }
+      
+      /* Scrollbar */
+      #dynamicContent {
+        max-height: calc(100vh - 200px);
+        overflow-y: auto;
+      }
+      
+      #dynamicContent::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      #dynamicContent::-webkit-scrollbar-track {
+        background: rgba(15, 26, 18, 0.3);
+        border-radius: 10px;
+      }
+      
+      #dynamicContent::-webkit-scrollbar-thumb {
+        background: rgba(34, 197, 94, 0.5);
+        border-radius: 10px;
+      }
+      
+      #dynamicContent::-webkit-scrollbar-thumb:hover {
+        background: rgba(34, 197, 94, 0.7);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-[#0f1a12] via-[#122417] to-[#0b160f] flex flex-col lg:flex-row overflow-hidden">
+    
+    <!-- Message -->
+    <div id="successMessage" class="success-message fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-500/90 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold">Redirecting...</span>
+      </div>
+    </div>
+
+    <!-- Mobile -->
+    <div class="lg:hidden p-4 border-b border-lime-200/10 flex justify-between items-center">
+      <button onclick="toggleMobileMenu()" class="text-lime-100 p-2 rounded-lg bg-white/5 hover:bg-white/10" id="mobileMenuButton">
+        ☰ Menu
+      </button>
+      <button onclick="toggleMobileSidepanel()" class="text-lime-100 p-2 rounded-lg bg-white/5 hover:bg-white/10" id="mobileSidepanelToggle">
+        ‹
+      </button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="glass-sidebar w-full lg:w-64 h-auto lg:h-screen border-b lg:border-r border-lime-200/10 p-6 text-lime-100 hidden lg:block" id="sidebar">
+      <!-- User -->
+      <div class="mb-6 p-4 bg-white/5 rounded-lg border border-lime-200/10">
+        <div class="flex items-center gap-3 mb-3">
+          <!-- Profile -->
+          <div class="w-12 h-12 bg-lime-200/20 rounded-full flex items-center justify-center border border-lime-200/30 flex-shrink-0">
+            <img src="/icons/employer.png" alt="Profile" class="w-8 h-8">
+          </div>
+          <!-- Info -->
+          <div class="min-w-0 flex-1">
+            <p class="text-sm text-lime-100/70 mb-1">Logged in as:</p>
+            <p class="font-semibold truncate text-lime-100" id="username">Loading...</p>
+            <p class="text-xs text-lime-100/50 truncate" id="userEmail">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="text-xl font-semibold mb-6">Employer</h2>
+
+      <nav class="space-y-2">
+        <a href="#" class="nav-link block w-full text-left py-3 px-4 rounded-lg hover:bg-lime-200/15 transition-all duration-200 flex items-center" data-target="dashboard">
+          <img src="/icons/home.png" alt="Home" class="w-8 h-8 mr-3">
+          Home
+        </a>
+        <a href="#" class="nav-link block w-full text-left py-3 px-4 rounded-lg hover:bg-lime-200/15 transition-all duration-200 flex items-center" data-target="post-job">
+          <img src="/icons/jobmoko.png" alt="Post Job" class="w-8 h-8 mr-3">
+          Post Job
+        </a>
+        <a href="#" class="nav-link block w-full text-left py-3 px-4 rounded-lg hover:bg-lime-200/15 transition-all duration-200 flex items-center" data-target="applications">
+          <img src="/icons/applicantjob.png" alt="Applications" class="w-8 h-8 mr-3">
+          Applications
+        </a>
+        <a href="#" class="nav-link block w-full text-left py-3 px-4 rounded-lg hover:bg-lime-200/15 transition-all duration-200 flex items-center" data-target="settings">
+          <img src="/icons/settings.png" alt="Settings" class="w-8 h-8 mr-3">
+          Settings
+        </a>
+        <a href="/logout" class="block w-full text-left py-3 px-4 rounded-lg hover:bg-red-200/15 transition-all duration-200 flex items-center text-red-200">
+          <img src="/icons/logout.png" alt="Logout" class="w-8 h-8 mr-3">
+          Logout
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <div class="flex-1 p-4 lg:p-8 overflow-hidden">
+      <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 h-full">
+        
+        <!-- Left -->
+        <div class="flex-1 flex flex-col">
+          <!-- Header -->
+          <header class="glass-header border border-lime-200/10 shadow-lg rounded-2xl p-6 mb-6 text-lime-100">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <!-- Welcome -->
+              <div class="flex items-center gap-4">
+                <!-- Profile -->
+                <div class="relative">
+                  <div class="w-16 h-16 bg-lime-200/20 rounded-full flex items-center justify-center border-2 border-lime-200/30">
+                    <img src="/icons/employer.png" alt="Profile" class="w-10 h-10">
+                  </div>
+                  <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-400 rounded-full border-2 border-[#0f1a12]"></div>
+                </div>
+                
+                <!-- Text -->
+                <div>
+                  <h1 class="text-2xl font-bold" id="welcomeMessage">Welcome back!</h1>
+                  <p class="text-lime-100/70 text-sm mt-1">
+                    Ready to find talented people in Oriental Mindoro?
+                  </p>
+                </div>
+              </div>
+
+              <!-- Button -->
+              <button id="postJobBtn" class="bg-lime-400 hover:bg-lime-500 text-gray-900 font-bold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 flex items-center gap-2">
+                <img src="/icons/jobmoko.png" alt="Post Job" class="w-5 h-5">
+                Post a Job
+              </button>
+            </div>
+          </header>
+
+          <!-- Content -->
+          <div id="dynamicContent" class="flex-1 overflow-hidden">
+            <!-- Default -->
+          </div>
+        </div>
+
+        <!-- Right -->
+        <div class="hidden lg:block lg:w-80">
+          <!-- Profile -->
+          <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-6 mb-6">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 bg-lime-200/20 rounded-full flex items-center justify-center border border-lime-200/30">
+                <img src="/icons/employer.png" alt="Profile" class="w-6 h-6">
+              </div>
+              <div>
+                <h3 class="font-semibold text-lime-100" id="sideUsername">Loading...</h3>
+                <p class="text-xs text-lime-100/50" id="sideEmail">Loading...</p>
+              </div>
+            </div>
+            
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-lime-100/70">Company:</span>
+                <span class="text-lime-200 font-medium" id="sideCompany">Loading...</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-lime-100/70">Member since:</span>
+                <span class="text-lime-200/80 text-xs" id="sideMemberSince">Loading...</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-lime-100/70">Status:</span>
+                <span class="text-green-400 font-medium">Active</span>
+              </div>
+            </div>
+            
+            <button class="w-full mt-4 bg-white/10 hover:bg-white/15 text-lime-100 py-2 rounded-lg transition-all duration-200 border border-lime-200/10 flex items-center justify-center gap-2">
+              <img src="/icons/settings.png" alt="Settings" class="w-6 h-6">
+              Edit Profile
+            </button>
+          </div>
+
+          <!-- Applications -->
+          <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-6">
+            <h3 class="text-lg font-semibold mb-4 text-lime-100 flex items-center gap-2">
+              <img src="/icons/applicantjob.png" alt="Applications" class="w-5 h-5">
+              Applications
+            </h3>
+            
+            <div class="space-y-4">
+              <!-- Item -->
+              <div class="bg-white/5 rounded-lg p-4 border border-lime-200/10 hover:bg-white/10 transition-all duration-200">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-medium text-lime-100">Staff</h4>
+                  <span class="text-xs bg-yellow-400/20 text-yellow-300 px-2 py-1 rounded">Pending</span>
+                </div>
+                <p class="text-xs text-lime-100/50 mb-2">12 applications</p>
+                <div class="flex justify-between text-xs">
+                  <span class="text-lime-100/70">Posted: 2 days ago</span>
+                  <button class="text-lime-200 hover:text-lime-300 flex items-center gap-1">
+                    View <img src="/icons/viewapplication.png" alt="View" class="w-4 h-4">
+                  </button>
+                </div>
+              </div>
+
+              <!-- Item -->
+              <div class="bg-white/5 rounded-lg p-4 border border-lime-200/10 hover:bg-white/10 transition-all duration-200">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-medium text-lime-100">Sales Manager</h4>
+                  <span class="text-xs bg-green-400/20 text-green-300 px-2 py-1 rounded">Active</span>
+                </div>
+                <p class="text-xs text-lime-100/50 mb-2">8 applications</p>
+                <div class="flex justify-between text-xs">
+                  <span class="text-lime-100/70">Posted: 1 week ago</span>
+                  <button class="text-lime-200 hover:text-lime-300 flex items-center gap-1">
+                    View <img src="/icons/viewapplication.png" alt="View" class="w-4 h-4">
+                  </button>
+                </div>
+              </div>
+
+              <!-- Button -->
+              <button class="w-full bg-lime-200/10 hover:bg-lime-200/20 text-lime-100 py-3 rounded-lg transition-all duration-200 border border-lime-200/10 flex items-center justify-center gap-2">
+                <span>View All</span>
+                <img src="/icons/viewapplication.png" alt="View" class="w-4 h-4">
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile -->
+    <div id="mobileSidepanel" class="lg:hidden fixed inset-0 z-50 transform translate-x-full transition-transform duration-300">
+      <!-- Backdrop -->
+      <div class="absolute inset-0 bg-black/50" onclick="toggleMobileSidepanel()"></div>
+      
+      <!-- Content -->
+      <div class="absolute right-0 top-0 h-full w-80 bg-gradient-to-b from-[#0f1a12] to-[#122417] border-l border-lime-200/10 shadow-2xl overflow-y-auto">
+        <!-- Close -->
+        <div class="p-4 border-b border-lime-200/10 flex justify-between items-center">
+          <h3 class="text-lime-100 font-semibold">Quick Panel</h3>
+          <button onclick="toggleMobileSidepanel()" class="text-lime-100 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-xl" id="mobileSidepanelClose">
+            ›
+          </button>
+        </div>
+
+        <div class="p-4 space-y-4">
+          <!-- Profile -->
+          <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-4">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-lime-200/20 rounded-full flex items-center justify-center border border-lime-200/30">
+                <img src="/icons/employer.png" alt="Profile" class="w-6 h-6">
+              </div>
+              <div>
+                <h3 class="font-semibold text-lime-100 text-sm" id="mobileSideUsername">Loading...</h3>
+                <p class="text-xs text-lime-100/50" id="mobileSideEmail">Loading...</p>
+              </div>
+            </div>
+            
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-lime-100/70">Company:</span>
+                <span class="text-lime-200 font-medium" id="mobileSideCompany">Loading...</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-lime-100/70">Status:</span>
+                <span class="text-green-400 font-medium">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Applications -->
+          <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-4">
+            <h3 class="text-sm font-semibold mb-3 text-lime-100 flex items-center gap-2">
+              <img src="/icons/applicantjob.png" alt="Applications" class="w-4 h-4">
+              Applications
+            </h3>
+            
+            <div class="space-y-3">
+              <!-- Item -->
+              <div class="bg-white/5 rounded-lg p-3 border border-lime-200/10">
+                <div class="flex justify-between items-start mb-1">
+                  <h4 class="font-medium text-lime-100 text-sm">Staff</h4>
+                  <span class="text-xs bg-yellow-400/20 text-yellow-300 px-1 py-0.5 rounded">Pending</span>
+                </div>
+                <p class="text-xs text-lime-100/50 mb-1">12 applications</p>
+              </div>
+
+              <!-- Item -->
+              <div class="bg-white/5 rounded-lg p-3 border border-lime-200/10">
+                <div class="flex justify-between items-start mb-1">
+                  <h4 class="font-medium text-lime-100 text-sm">Sales Manager</h4>
+                  <span class="text-xs bg-green-400/20 text-green-300 px-1 py-0.5 rounded">Active</span>
+                </div>
+                <p class="text-xs text-lime-100/50 mb-1">8 applications</p>
+              </div>
+
+              <!-- Button -->
+              <button class="w-full bg-lime-200/10 hover:bg-lime-200/20 text-lime-100 py-2 rounded-lg transition-all duration-200 border border-lime-200/10 text-xs flex items-center justify-center gap-2">
+                <img src="/icons/viewapplication.png" alt="View" class="w-3 h-3">
+                View All
+              </button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-4">
+            <h3 class="text-sm font-semibold mb-3 text-lime-100">Quick Actions</h3>
+            <div class="space-y-2">
+              <button class="w-full bg-lime-200/20 text-lime-100 py-2 rounded-lg text-xs text-center flex items-center justify-center gap-2">
+                <img src="/icons/jobmoko.png" alt="Post Job" class="w-3 h-3">
+                Post Job
+              </button>
+              <button class="w-full bg-white/10 text-lime-100 py-2 rounded-lg text-xs text-center flex items-center justify-center gap-2">
+                <img src="/icons/viewapplication.png" alt="Applications" class="w-3 h-3">
+                Applications
+              </button>
+              <button class="w-full bg-white/10 text-lime-100 py-2 rounded-lg text-xs text-center flex items-center justify-center gap-2">
+                <img src="/icons/settings.png" alt="Settings" class="w-3 h-3">
+                Settings
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <script>
+    // User
+    async function loadUserData() {
+      try {
+        const response = await fetch('/api/user-data');
+        const userData = await response.json();
+        
+        if (userData.success) {
+          document.getElementById('username').textContent = userData.username || 'Employer';
+          document.getElementById('userEmail').textContent = userData.email || 'No email';
+          document.getElementById('welcomeMessage').textContent = `Welcome back, ${userData.username || 'Employer'}!`;
+          document.getElementById('sideUsername').textContent = userData.username || 'Employer';
+          document.getElementById('sideEmail').textContent = userData.email || 'No email';
+          document.getElementById('sideCompany').textContent = userData.company_name || 'No company';
+          document.getElementById('sideMemberSince').textContent = userData.memberSince ? new Date(userData.memberSince).toLocaleDateString() : 'Recently';
+          document.getElementById('mobileSideUsername').textContent = userData.username || 'Employer';
+          document.getElementById('mobileSideEmail').textContent = userData.email || 'No email';
+          document.getElementById('mobileSideCompany').textContent = userData.company_name || 'No company';
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    // Post
+  async function loadPostJob() {
+    try {
+      const response = await fetch('/empleftpanel/emppost');
+      
+      if (!response.ok) {
+        throw new Error(`Error: ${response.status}`);
+      }
+      
+      const html = await response.text();
+      const dynamicContent = document.getElementById('dynamicContent');
+      if (dynamicContent) {
+        dynamicContent.innerHTML = html;
+        updateActiveNav('post-job');
+        
+        initializeJobPosting();
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      document.getElementById('dynamicContent').innerHTML = `
+        <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-6 lg:p-8 text-lime-100">
+          <h2 class="text-2xl font-semibold mb-4">Post a Job</h2>
+          <p class="text-lime-100/70">Error loading.</p>
+        </div>
+      `;
+    }
+  }
+
+    // Dashboard
+    async function loadDashboard() {
+      try {
+        const response = await fetch('/empleftpanel/empdashboard');
+        
+        if (!response.ok) {
+          throw new Error(`Error: ${response.status}`);
+        }
+        
+        const html = await response.text();
+        const dynamicContent = document.getElementById('dynamicContent');
+        if (dynamicContent) {
+          dynamicContent.innerHTML = html;
+          updateActiveNav('empdashboard');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('dynamicContent').innerHTML = `
+          <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-6 lg:p-8 text-lime-100">
+            <h2 class="text-2xl font-semibold mb-4">Dashboard</h2>
+            <p class="text-lime-100/70">Error loading.</p>
+          </div>
+        `;
+      }
+    }
+
+   // Applications - UPDATED WITH PROPER INITIALIZATION
+async function loadApplications() {
+  try {
+    console.log('Loading applications page...');
+    
+    const response = await fetch('/empleftpanel/applications');
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const html = await response.text();
+    const dynamicContent = document.getElementById('dynamicContent');
+    
+    if (dynamicContent) {
+      dynamicContent.innerHTML = html;
+      updateActiveNav('applications');
+      
+      // CRITICAL: Wait for DOM to update then initialize
+      setTimeout(() => {
+        console.log('Applications page loaded, initializing...');
+        
+        // Check if our functions exist and initialize
+        if (typeof initializeApplicationsPage === 'function') {
+          initializeApplicationsPage();
+        } else if (typeof applicationsShowTab === 'function') {
+          applicationsShowTab('jobs');
+        } else {
+          console.log('Applications functions not found, manual initialization...');
+          // Manual initialization as fallback
+          manualInitializeApplicationsTabs();
+        }
+      }, 300);
+    }
+  } catch (error) {
+    console.error('Error loading applications:', error);
+    showErrorMessage('Applications', error.message);
+  }
+}
+
+// Fallback manual initialization
+function manualInitializeApplicationsTabs() {
+  console.log('Manual initialization of applications tabs...');
+  
+  const jobsTab = document.getElementById('appsJobsTab');
+  const applicationsTab = document.getElementById('appsApplicationsTab');
+  
+  if (jobsTab && applicationsTab) {
+    // Remove existing event listeners and add new ones
+    jobsTab.onclick = function() { manualSwitchTab('jobs'); };
+    applicationsTab.onclick = function() { manualSwitchTab('applications'); };
+    
+    // Set initial state
+    manualSwitchTab('jobs');
+  }
+}
+
+function manualSwitchTab(tabName) {
+  console.log('Manual tab switch:', tabName);
+  
+  const jobsTab = document.getElementById('appsJobsTab');
+  const applicationsTab = document.getElementById('appsApplicationsTab');
+  const jobsContent = document.getElementById('appsJobsContent');
+  const applicationsContent = document.getElementById('appsApplicationsContent');
+  
+  if (jobsTab && applicationsTab && jobsContent && applicationsContent) {
+    // Update buttons
+    jobsTab.classList.remove('bg-lime-200/10', 'border-lime-200/20');
+    applicationsTab.classList.remove('bg-lime-200/10', 'border-lime-200/20');
+    
+    // Hide all content
+    jobsContent.classList.add('hidden');
+    applicationsContent.classList.add('hidden');
+    
+    // Show selected tab
+    if (tabName === 'jobs') {
+      jobsTab.classList.add('bg-lime-200/10', 'border-lime-200/20');
+      jobsContent.classList.remove('hidden');
+    } else {
+      applicationsTab.classList.add('bg-lime-200/10', 'border-lime-200/20');
+      applicationsContent.classList.remove('hidden');
+    }
+  }
+}
+
+// Utility function for error messages
+function showErrorMessage(page, error) {
+  document.getElementById('dynamicContent').innerHTML = `
+    <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-6 lg:p-8 text-lime-100">
+      <h2 class="text-2xl font-semibold mb-4">${page} Error</h2>
+      <p class="text-lime-100/70 mb-4">${error}</p>
+      <button onclick="load${page.charAt(0).toUpperCase() + page.slice(1)}()" 
+              class="bg-lime-400 hover:bg-lime-500 text-gray-900 font-bold px-4 py-2 rounded-lg">
+        Try Again
+      </button>
+    </div>
+  `;
+}
+    // Settings
+    async function loadSettings() {
+      try {
+        const response = await fetch('/empleftpanel/settings');
+        
+        if (!response.ok) {
+          throw new Error(`Error: ${response.status}`);
+        }
+        
+        const html = await response.text();
+        const dynamicContent = document.getElementById('dynamicContent');
+        if (dynamicContent) {
+          dynamicContent.innerHTML = html;
+          updateActiveNav('settings');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('dynamicContent').innerHTML = `
+          <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-6 lg:p-8 text-lime-100">
+            <h2 class="text-2xl font-semibold mb-4">Settings</h2>
+            <p class="text-lime-100/70">Error loading.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Nav
+    function updateActiveNav(activeTarget) {
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.classList.remove('bg-lime-200/10');
+        if (link.getAttribute('data-target') === activeTarget) {
+          link.classList.add('bg-lime-200/10');
+        }
+      });
+    }
+
+    // Hide
+    setTimeout(() => {
+      const successMsg = document.getElementById('successMessage');
+      if (successMsg) successMsg.style.display = 'none';
+    }, 5000);
+
+    // Mobile
+    function toggleMobileMenu() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('hidden');
+    }
+
+    // Panel
+    function toggleMobileSidepanel() {
+      const sidepanel = document.getElementById('mobileSidepanel');
+      const toggleBtn = document.getElementById('mobileSidepanelToggle');
+      const closeBtn = document.getElementById('mobileSidepanelClose');
+      
+      sidepanel.classList.toggle('translate-x-full');
+      
+      if (sidepanel.classList.contains('translate-x-full')) {
+        toggleBtn.innerHTML = '‹';
+        closeBtn.innerHTML = '›';
+      } else {
+        toggleBtn.innerHTML = '›';
+        closeBtn.innerHTML = '‹';
+      }
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', function() {
+      loadUserData();
+      loadDashboard();
+      
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = this.getAttribute('data-target');
+          
+          switch(target) {
+            case 'dashboard':
+              loadDashboard();
+              break;
+            case 'post-job':
+              loadPostJob();
+              break;
+            case 'applications':
+              loadApplications();
+              break;
+            case 'settings':
+              loadSettings();
+              break;
+          }
+        });
+      });
+      
+      const postJobBtn = document.getElementById('postJobBtn');
+      if (postJobBtn) {
+        postJobBtn.addEventListener('click', function() {
+          loadPostJob();
+        });
+      }
+      
+      document.addEventListener('click', function(event) {
+        const sidebar = document.getElementById('sidebar');
+        const mobileButton = document.getElementById('mobileMenuButton');
+        
+        if (sidebar && !sidebar.contains(event.target) && mobileButton && !mobileButton.contains(event.target)) {
+          sidebar.classList.add('hidden');
+        }
+      });
+    });
+  function initializeJobPosting() {
+    console.log('Initializing job posting...');
+    
+    // Company name edit
+    async function loadCompanyName() {
+      try {
+        const response = await fetch('/api/user-data');
+        const userData = await response.json();
+        
+        if (userData.success && userData.company_name) {
+          const companyInput = document.getElementById('companyName');
+          if (companyInput) {
+            companyInput.value = userData.company_name;
+            companyInput.readOnly = false;
+          }
+        }
+      } catch (error) {
+        console.error('Error loading company:', error);
+      }
+    }
+    // Job title autocomplete
+    const jobTitleInput = document.getElementById('jobTitle');
+    const jobTitleSuggestions = document.getElementById('jobTitleSuggestions');
+
+    if (jobTitleInput) {
+      let jobTitleTimeout;
+      
+      jobTitleInput.addEventListener('input', function(e) {
+        clearTimeout(jobTitleTimeout);
+        const query = e.target.value.trim();
+        if (query.length < 2) {
+          if (jobTitleSuggestions) jobTitleSuggestions.classList.add('hidden');
+          return;
+        }
+        
+        jobTitleTimeout = setTimeout(async () => {
+          try {
+            const response = await fetch(`/api/job-suggestions?q=${encodeURIComponent(query)}`);
+            const suggestions = await response.json();
+            
+            if (jobTitleSuggestions) {
+              if (suggestions.length > 0) {
+                jobTitleSuggestions.innerHTML = `
+                  <div class="p-3 hover:bg-white/5 cursor-pointer border-b border-lime-200/10" 
+                      onclick="useCustomJobTitle()">
+                    <div class="font-medium text-lime-100">"${query}"</div>
+                    <div class="text-xs text-lime-100/50">Custom job title</div>
+                  </div>
+                  ${suggestions.map(job => `
+                    <div class="p-3 hover:bg-white/5 cursor-pointer border-b border-lime-200/10" 
+                        onclick="selectJobTitle('${job.job_title.replace(/'/g, "\\'")}', ${job.id})">
+                      <div class="font-medium text-lime-100">${job.job_title}</div>
+                      <div class="text-xs text-lime-100/50">${job.category}</div>
+                    </div>
+                  `).join('')}
+                `;
+                jobTitleSuggestions.classList.remove('hidden');
+              } else {
+                jobTitleSuggestions.classList.add('hidden');
+              }
+            }
+          } catch (error) {
+            console.error('Error fetching job suggestions:', error);
+            if (jobTitleSuggestions) jobTitleSuggestions.classList.add('hidden');
+          }
+        }, 300);
+      });
+    }
+    // Location autocomplete 
+    const locationInput = document.getElementById('locationSearch');
+    const locationSuggestions = document.getElementById('locationSuggestions');
+
+    if (locationInput) {
+      let locationTimeout;
+      
+      locationInput.addEventListener('input', function(e) {
+        clearTimeout(locationTimeout);
+        const query = e.target.value.trim();
+        
+        if (query.length < 2) {
+          if (locationSuggestions) locationSuggestions.classList.add('hidden');
+          return;
+        }
+        
+        locationTimeout = setTimeout(async () => {
+          try {
+            const response = await fetch(`/api/location-suggestions?q=${encodeURIComponent(query)}`);
+            const locations = await response.json();
+            
+            if (locationSuggestions) {
+              if (locations.length > 0) {
+                locationSuggestions.innerHTML = `
+                  <div class="p-3 hover:bg-white/5 cursor-pointer border-b border-lime-200/10" 
+                      onclick="useCustomLocation()">
+                    <div class="font-medium text-lime-100">"${query}"</div>
+                    <div class="text-xs text-lime-100/50">Custom location</div>
+                  </div>
+                  ${locations.map(loc => `
+                    <div class="p-3 hover:bg-white/5 cursor-pointer border-b border-lime-200/10" 
+                        onclick="selectLocation(${loc.id}, '${loc.barangay.replace(/'/g, "\\'")}', '${loc.municipality.replace(/'/g, "\\'")}')">
+                      <div class="font-medium text-lime-100">${loc.barangay}</div>
+                      <div class="text-xs text-lime-100/50">${loc.municipality}</div>
+                    </div>
+                  `).join('')}
+                `;
+                locationSuggestions.classList.remove('hidden');
+              } else {
+                locationSuggestions.classList.add('hidden');
+              }
+            }
+          } catch (error) {
+            console.error('Error fetching location suggestions:', error);
+            if (locationSuggestions) locationSuggestions.classList.add('hidden');
+          }
+        }, 300);
+      });
+    }
+    window.useCustomJobTitle = function() {
+      if (jobTitleInput) {
+        if (jobTitleSuggestions) jobTitleSuggestions.classList.add('hidden');
+      }
+    };
+
+    window.useCustomLocation = function() {
+      if (locationInput) {
+        if (locationSuggestions) locationSuggestions.classList.add('hidden');
+      }
+    };
+
+    // UPDATED SELECTION FUNCTIONS
+    window.selectJobTitle = function(title, categoryId) {
+      if (jobTitleInput) jobTitleInput.value = title;
+      const categoryInput = document.getElementById('categoryId');
+      if (categoryInput) categoryInput.value = categoryId;
+      if (jobTitleSuggestions) jobTitleSuggestions.classList.add('hidden');
+    };
+
+    window.selectLocation = function(locationId, barangay, municipality) {
+      if (locationInput) locationInput.value = `${barangay}, ${municipality}`;
+      const locationIdInput = document.getElementById('locationId');
+      if (locationIdInput) locationIdInput.value = locationId;
+      if (locationSuggestions) locationSuggestions.classList.add('hidden');
+    };
+
+    // Form submission handler
+    const jobPostForm = document.getElementById('jobPostForm');
+    if (jobPostForm) {
+      jobPostForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = 'Posting...';
+        submitBtn.disabled = true;
+        
+        try {
+          const jobTitle = document.getElementById('jobTitle')?.value || '';
+          const locationValue = document.getElementById('locationSearch')?.value || '';
+          const locationId = document.getElementById('locationId')?.value || '';
+          const companyName = document.getElementById('companyName')?.value || '';
+          const jobType = document.querySelector('select[name="job_type"]')?.value || '';
+          const salaryRange = document.querySelector('input[name="salary_range"]')?.value || '';
+          const jobDescription = document.querySelector('textarea[name="job_description"]')?.value || '';
+          const requirements = document.querySelector('textarea[name="requirements"]')?.value || '';
+          const categoryId = document.getElementById('jobCategoryId')?.value || '';
+          
+          // Validation
+          if (!jobTitle) {
+            alert('Please enter a job title');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            return;
+          }
+          if (!locationValue) {
+            alert('Please enter a location');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            return;
+          }
+          if (!companyName) {
+            alert('Please enter company name');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            return;
+          }
+          if (!jobType) {
+            alert('Please select job type');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            return;
+          }
+          if (!jobDescription) {
+            alert('Please enter job description');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            return;
+          }
+          
+          const formData = {
+            job_title: jobTitle,
+            company_name: companyName,
+            location_id: locationId || null,
+            job_type: jobType,
+            salary_range: salaryRange,
+            job_description: jobDescription,
+            requirements: requirements,
+            category_id: categoryId || null,
+            is_custom_job: !categoryId,
+            is_custom_location: !locationId,
+            custom_location: locationValue
+          };
+          
+          const response = await fetch('/api/jobs', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+          });
+          
+          const result = await response.json();
+          
+          if (result.success) {
+            alert('Job posted successfully!');
+            jobPostForm.reset();
+            document.getElementById('jobCategoryId').value = '';
+            document.getElementById('locationId').value = '';
+            loadDashboard();
+          } else {
+            alert('Error: ' + result.message);
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          alert('Network error. Please try again.');
+        } finally {
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }
+      });
+    }
+
+    // Load company name
+    loadCompanyName();
+    
+    console.log('Job posting initialized!');
+  }
+
+
+
+
+
+  </script>
+
+  </body>
+  </html>

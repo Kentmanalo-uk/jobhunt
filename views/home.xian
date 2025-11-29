@@ -1,0 +1,370 @@
+{{> head }}
+
+<div class="min-h-screen flex flex-col overflow-x-hidden">
+  <!-- Hero -->
+  <section
+    id="home"
+    class="hero-vignette relative min-h-screen flex items-center overflow-hidden pt-16"
+    style="
+      background-image: linear-gradient(135deg, rgba(27, 107, 58, 0.5), rgba(45, 143, 79, 0.5)), url('/images/OrientalMindoro.jpg');
+      background-size: cover;
+      background-position: center;
+    "
+  >
+    <div class="relative z-10 container mx-auto px-6">
+      <div class="max-w-4xl mx-auto">
+        <!-- Wave -->
+        <div class="text-white space-y-6 text-center">
+          <h1 class="text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg hero-title" id="waveText">
+            Hanapin ang Trabaho Mo sa Oriental Mindoro
+          </h1>
+          
+          <!-- Mobile -->
+          <div class="md:hidden">
+            <div id="mobileSearchCollapsed" class="bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl p-4 shadow-2xl cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="text-white/80 font-medium">Maghanap ng trabaho...</span>
+                </div>
+                <span class="text-white/60">⌄</span>
+              </div>
+            </div>
+            
+            <div id="mobileSearchExpanded" class="hidden bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-2xl">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-white font-semibold">Maghanap ng Trabaho</h3>
+                <button 
+                  onclick="closeMobileSearch()"
+                  class="text-white/80 hover:text-white"
+                >
+                  ✕
+                </button>
+              </div>
+              <form onsubmit="handleSearch(event)">
+                <div class="space-y-4">
+                  <!-- Job -->
+                  <div class="relative">
+                    <input
+                      type="text"
+                      name="jobTitle"
+                      id="mobileJobTitle"
+                      placeholder="Job title, keywords, or company"
+                      class="w-full pl-12 pr-4 py-4 rounded-lg text-white placeholder-white/80 focus:outline-none focus:ring-2 focus:ring-green-300 bg-white/20 backdrop-blur-sm border border-white/30 shadow-lg font-medium transition-all duration-300"
+                    />
+                  </div>
+                  <!-- Location -->
+                  <div class="relative">
+                    <select 
+                      name="location"
+                      id="mobileLocation"
+                      class="w-full pl-12 pr-4 py-4 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-green-300 bg-white/20 backdrop-blur-sm border border-white/30 shadow-lg font-medium appearance-none cursor-pointer transition-all duration-300"
+                    >
+                      <option value="" class="text-gray-800">Select location</option>
+                      <option value="All" class="text-gray-800">All Oriental Mindoro</option>
+                      <option value="Calapan" class="text-gray-800">Calapan City</option>
+                      <option value="Baco" class="text-gray-800">Baco</option>
+                      <option value="Bansud" class="text-gray-800">Bansud</option>
+                      <option value="Bongabong" class="text-gray-800">Bongabong</option>
+                      <option value="Bulalacao" class="text-gray-800">Bulalacao</option>
+                      <option value="Gloria" class="text-gray-800">Gloria</option>
+                      <option value="Mansalay" class="text-gray-800">Mansalay</option>
+                      <option value="Naujan" class="text-gray-800">Naujan</option>
+                      <option value="Pinamalayan" class="text-gray-800">Pinamalayan</option>
+                      <option value="Pola" class="text-gray-800">Pola</option>
+                      <option value="Puerto Galera" class="text-gray-800">Puerto Galera</option>
+                      <option value="Roxas" class="text-gray-800">Roxas</option>
+                      <option value="San Teodoro" class="text-gray-800">San Teodoro</option>
+                      <option value="Socorro" class="text-gray-800">Socorro</option>
+                      <option value="Victoria" class="text-gray-800">Victoria</option>
+                    </select>
+                    <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white/80 pointer-events-none">▼</span>
+                  </div>
+
+                  <!-- Button -->
+                  <button 
+                    type="submit"
+                    id="mobileSearchButton"
+                    class="w-full font-bold py-4 rounded-lg transition-all shadow-lg text-base duration-300 bg-white/10 border border-white/20 text-white/50 cursor-not-allowed"
+                    disabled
+                  >
+                    Maghanap
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          
+          <!-- Desktop -->
+          <div class="hidden md:block">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 shadow-2xl">
+              <form onsubmit="handleSearch(event)">
+                <div class="flex flex-col md:flex-row gap-3">                   
+                  <div class="flex-1 relative">
+                    <input
+                      type="text"
+                      name="jobTitle"
+                      id="desktopJobTitle"
+                      placeholder="Job title, keywords, or company"
+                      class="w-full pl-12 pr-4 py-4 rounded-lg text-white placeholder-white/80 focus:outline-none focus:ring-2 focus:ring-green-300 bg-white/20 backdrop-blur-sm border border-white/30 shadow-lg font-medium transition-all duration-300"
+                    />
+                  </div>                   
+                  <div class="flex-1 relative">
+                    <select 
+                      name="location"
+                      id="desktopLocation"
+                      class="w-full pl-12 pr-4 py-4 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-green-300 bg-white/20 backdrop-blur-sm border border-white/30 shadow-lg font-medium appearance-none cursor-pointer transition-all duration-300"
+                    >
+                      <option value="" class="text-gray-800">Select location</option>
+                      <option value="All" class="text-gray-800">All Oriental Mindoro</option>
+                      <option value="Calapan" class="text-gray-800">Calapan City</option>
+                      <option value="Baco" class="text-gray-800">Baco</option>
+                      <option value="Bansud" class="text-gray-800">Bansud</option>
+                      <option value="Bongabong" class="text-gray-800">Bongabong</option>
+                      <option value="Bulalacao" class="text-gray-800">Bulalacao</option>
+                      <option value="Gloria" class="text-gray-800">Gloria</option>
+                      <option value="Mansalay" class="text-gray-800">Mansalay</option>
+                      <option value="Naujan" class="text-gray-800">Naujan</option>
+                      <option value="Pinamalayan" class="text-gray-800">Pinamalayan</option>
+                      <option value="Pola" class="text-gray-800">Pola</option>
+                      <option value="Puerto Galera" class="text-gray-800">Puerto Galera</option>
+                      <option value="Roxas" class="text-gray-800">Roxas</option>
+                      <option value="San Teodoro" class="text-gray-800">San Teodoro</option>
+                      <option value="Socorro" class="text-gray-800">Socorro</option>
+                      <option value="Victoria" class="text-gray-800">Victoria</option>
+                    </select>
+                    <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white/80 pointer-events-none">▼</span>
+                  </div>
+                  <button 
+                    type="submit"
+                    id="desktopSearchButton"
+                    class="font-bold px-10 py-4 rounded-lg transition-all shadow-lg text-base whitespace-nowrap duration-300 bg-white/10 border border-white/20 text-white/50 cursor-not-allowed"
+                    disabled
+                  >
+                    Maghanap
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          
+          <!-- Stats -->
+          <div class="flex gap-8 pt-6 justify-center">
+            <div>
+              <div class="text-3xl font-bold text-yellow-400 drop-shadow-lg">500+</div>
+              <div class="text-sm text-white/90 drop-shadow-md">Jobs</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-yellow-400 drop-shadow-lg">1000+</div>
+              <div class="text-sm text-white/90 drop-shadow-md">Seekers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="jobs" class="py-16 bg-gray-50 overflow-hidden">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-green-700">Categories</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="bg-green-50 p-8 rounded-lg text-center hover:bg-green-100 transition-colors border-2 border-green-100">
+          <img src="/icons/agri.png" alt="Agrikultura" class="h-16 w-16 mx-auto mb-4 object-contain" />
+          <div class="font-semibold text-green-700 text-sm">Agrikultura</div>
+        </div>
+        <div class="bg-green-50 p-8 rounded-lg text-center hover:bg-green-100 transition-colors border-2 border-green-100">
+          <img src="/icons/tourism.png" alt="Turismo" class="h-16 w-16 mx-auto mb-4 object-contain" />
+          <div class="font-semibold text-green-700 text-sm">Turismo</div>
+        </div>
+        <div class="bg-green-50 p-8 rounded-lg text-center hover:bg-green-100 transition-colors border-2 border-green-100">
+          <img src="/icons/market.png" alt="Retail" class="h-16 w-16 mx-auto mb-4 object-contain" />
+          <div class="font-semibold text-green-700 text-sm">Retail</div>
+        </div>
+        <div class="bg-green-50 p-8 rounded-lg text-center hover:bg-green-100 transition-colors border-2 border-green-100">
+          <img src="/icons/manufacture.png" alt="Manufacturing" class="h-16 w-16 mx-auto mb-4 object-contain" />
+          <div class="font-semibold text-green-700 text-sm">Manufacturing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16 bg-white overflow-hidden">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-green-700">Job Hunt</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center p-8 bg-gray-50 rounded-lg hover:shadow-md transition-shadow">
+          <img src="/icons/direction.png" alt="Lokal na Trabaho" class="h-16 w-16 mx-auto mb-4 object-contain" />
+          <h3 class="text-xl font-semibold mb-2 text-green-700">Lokal</h3>
+        </div>
+        <div class="text-center p-8 bg-gray-50 rounded-lg hover:shadow-md transition-shadow">
+          <img src="/icons/job.png" alt="Komunidad" class="h-16 w-16 mx-auto mb-4 object-contain" />
+          <h3 class="text-xl font-semibold mb-2 text-green-700">Komunidad</h3>
+        </div>
+        <div class="text-center p-8 bg-gray-50 rounded-lg hover:shadow-md transition-shadow">
+          <img src="/icons/menu.png" alt="Mabilis at Madaling Aplikasyon" class="h-16 w-16 mx-auto mb-4 object-contain" />
+          <h3 class="text-xl font-semibold mb-2 text-green-700">Mabilis</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jobs -->
+  <section class="py-16 bg-gray-50 overflow-hidden">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-green-700">Latest Jobs</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
+          <h3 class="text-lg font-semibold text-green-700 mb-2">Sales Associate</h3>
+          <p class="text-gray-600 mb-1 text-sm">Mindoro Department Store</p>
+          <p class="text-gray-500 mb-4 text-xs">Calapan</p>
+          <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-semibold py-2 rounded-lg transition-colors">
+            Apply
+          </button>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
+          <h3 class="text-lg font-semibold text-green-700 mb-2">Farm Worker</h3>
+          <p class="text-gray-600 mb-1 text-sm">ABC Farm</p>
+          <p class="text-gray-500 mb-4 text-xs">Bayari</p>
+          <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-semibold py-2 rounded-lg transition-colors">
+            Apply
+          </button>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
+          <h3 class="text-lg font-semibold text-green-700 mb-2">Restaurant Staff</h3>
+          <p class="text-gray-600 mb-1 text-sm">Oriental Eatery</p>
+          <p class="text-gray-500 mb-4 text-xs">Puerto Galera</p>
+          <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-semibold py-2 rounded-lg transition-colors">
+            Apply
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="py-8 bg-green-700 text-white">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-center md:text-left">© 2025 Blue-Collar Oriental Mindoro</div>
+      <div class="flex gap-4">
+        <button class="bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-semibold px-6 py-2 rounded-full transition-colors text-sm">
+          Upload resume
+        </button>
+        <button class="bg-white hover:bg-gray-100 text-green-700 font-semibold px-6 py-2 rounded-full transition-colors text-sm">
+          Create profile
+        </button>
+      </div>
+      <div class="text-sm">kentmanalo85@gamil.com | 09556300869</div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Script -->
+<script>
+  // Wave
+  function createWaveText(text) {
+    const words = text.split(' ');
+    let waveHTML = '';
+    
+    words.forEach((word, wordIndex) => {
+      waveHTML += `<span class="inline-block mr-2">`;
+      word.split('').forEach((char, charIndex) => {
+        const delay = (wordIndex * 0.15) + (charIndex * 0.03);
+        waveHTML += `<span class="wave-animation inline-block" style="animation-delay: ${delay}s">${char}</span>`;
+      });
+      waveHTML += `${wordIndex < words.length - 1 ? ' ' : ''}</span>`;
+    });
+    
+    return waveHTML;
+  }
+
+  // Init
+  document.addEventListener('DOMContentLoaded', function() {
+    const waveText = document.getElementById('waveText');
+    const originalText = waveText.textContent;
+    waveText.innerHTML = createWaveText(originalText);
+    
+    // Mobile
+    const mobileSearchCollapsed = document.getElementById('mobileSearchCollapsed');
+    const mobileSearchExpanded = document.getElementById('mobileSearchExpanded');
+    
+    mobileSearchCollapsed.addEventListener('click', function() {
+      mobileSearchCollapsed.classList.add('hidden');
+      mobileSearchExpanded.classList.remove('hidden');
+      document.getElementById('mobileJobTitle').focus();
+    });
+  });
+
+  function closeMobileSearch() {
+    const mobileSearchCollapsed = document.getElementById('mobileSearchCollapsed');
+    const mobileSearchExpanded = document.getElementById('mobileSearchExpanded');
+    
+    mobileSearchCollapsed.classList.remove('hidden');
+    mobileSearchExpanded.classList.add('hidden');
+  }
+
+  // Search
+  function handleSearch(event) {
+    event.preventDefault();
+    
+    const isMobile = window.innerWidth < 768;
+    const jobTitle = isMobile ? document.getElementById('mobileJobTitle').value : document.getElementById('desktopJobTitle').value;
+    const location = isMobile ? document.getElementById('mobileLocation').value : document.getElementById('desktopLocation').value;
+    
+    if (!jobTitle || !location) {
+      alert('Pakilagay ang job title at location!');
+      return;
+    }
+    
+    console.log('Search:', { jobTitle, location });
+    alert(`Maghanap ng: ${jobTitle} sa ${location}`);
+  }
+
+  // Validation
+  function updateSearchButtonState() {
+    const isMobile = window.innerWidth < 768;
+    let jobTitle, location, searchButton;
+    
+    if (isMobile) {
+      jobTitle = document.getElementById('mobileJobTitle').value;
+      location = document.getElementById('mobileLocation').value;
+      searchButton = document.getElementById('mobileSearchButton');
+    } else {
+      jobTitle = document.getElementById('desktopJobTitle').value;
+      location = document.getElementById('desktopLocation').value;
+      searchButton = document.getElementById('desktopSearchButton');
+    }
+    
+    const isDisabled = !jobTitle || !location;
+    
+    if (isDisabled) {
+      searchButton.disabled = true;
+      searchButton.className = searchButton.className.replace('bg-white/20 hover:bg-white/30', 'bg-white/10');
+      searchButton.className = searchButton.className.replace('text-white hover:scale-105', 'text-white/50 cursor-not-allowed');
+    } else {
+      searchButton.disabled = false;
+      searchButton.className = searchButton.className.replace('bg-white/10', 'bg-white/20 hover:bg-white/30');
+      searchButton.className = searchButton.className.replace('text-white/50 cursor-not-allowed', 'text-white hover:scale-105 hover:shadow-xl backdrop-blur-sm');
+    }
+  }
+
+  // Events
+  document.addEventListener('DOMContentLoaded', function() {
+    const inputs = ['mobileJobTitle', 'mobileLocation', 'desktopJobTitle', 'desktopLocation'];
+    
+    inputs.forEach(inputId => {
+      const element = document.getElementById(inputId);
+      if (element) {
+        element.addEventListener('input', updateSearchButtonState);
+        element.addEventListener('change', updateSearchButtonState);
+      }
+    });
+    
+    // Check
+    updateSearchButtonState();
+  });
+</script>
+
+</body>
+</html>

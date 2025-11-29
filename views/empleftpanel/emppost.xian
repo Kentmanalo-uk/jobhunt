@@ -1,0 +1,322 @@
+    <div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-6 lg:p-8 text-lime-100 mb-6">
+    <h2 class="text-2xl font-semibold mb-6">Post a New Job</h2>
+    
+    <form id="jobPostForm" class="space-y-6">
+        <!-- Job -->
+        <div>
+        <label class="block text-lime-100/70 mb-2">Job Title *</label>
+        <input type="text" 
+                id="jobTitle" 
+                name="job_title"
+                class="w-full bg-white/5 border border-lime-200/20 rounded-lg px-4 py-3 text-lime-100 placeholder-lime-100/50 focus:outline-none focus:border-lime-400" 
+                placeholder="e.g. collector, driver, sales agent..." 
+                required
+                autocomplete="off">
+        <div id="jobTitleSuggestions" class="hidden mt-2 bg-[#0f1a12] border border-lime-200/20 rounded-lg max-h-48 overflow-y-auto"></div>
+        <input type="hidden" id="jobCategoryId" name="category_id">
+        <input type="hidden" id="isCustomJob" name="is_custom_job" value="false">
+        <p class="text-xs text-lime-100/50 mt-1">Type a job title (you can use custom if not in suggestions)</p>
+        </div>
+
+        <!-- Company -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <label class="block text-lime-100/70 mb-2">Company/Business *</label>
+            <input type="text" 
+                id="companyName"
+                name="company_name"
+                class="w-full bg-white/5 border border-lime-200/20 rounded-lg px-4 py-3 text-lime-100 placeholder-lime-100/50 focus:outline-none focus:border-lime-400" 
+                placeholder="Enter your company/business name"
+                required>
+        </div>
+        <div>
+            <label class="block text-lime-100/70 mb-2">Location *</label>
+            <input type="text" 
+                id="locationSearch" 
+                name="location"
+                class="w-full bg-white/5 border border-lime-200/20 rounded-lg px-4 py-3 text-lime-100 placeholder-lime-100/50 focus:outline-none focus:border-lime-400" 
+                placeholder="Type municipality or barangay..."
+                required
+                autocomplete="off">
+            <div id="locationSuggestions" class="hidden mt-2 bg-[#0f1a12] border border-lime-200/20 rounded-lg max-h-48 overflow-y-auto"></div>
+            <input type="hidden" id="locationId" name="location_id">
+            <input type="hidden" id="isCustomLocation" name="is_custom_location" value="false">
+            <input type="hidden" id="customLocation" name="custom_location" value="">
+            <p class="text-xs text-lime-100/50 mt-1">Type a location (you can use custom if not in suggestions)</p>
+        </div>
+        </div>
+
+        <!-- Type -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <label class="block text-lime-100/70 mb-2">Job Type *</label>
+            <select name="job_type" class="w-full bg-white/5 border border-lime-200/20 rounded-lg px-4 py-3 text-lime-100 focus:outline-none focus:border-lime-400" required>
+            <option value="">Select Type</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Contract">Contract</option>
+            <option value="Remote">Remote</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-lime-100/70 mb-2">Salary Range</label>
+            <input type="text" 
+                name="salary_range"
+                class="w-full bg-white/5 border border-lime-200/20 rounded-lg px-4 py-3 text-lime-100 placeholder-lime-100/50 focus:outline-none focus:border-lime-400" 
+                placeholder="e.g. ₱500 daily, ₱15,000 monthly, ₱5,000 weekly"
+                value="">
+            <p class="text-xs text-lime-100/50 mt-1">You can type: "1500 daily", "25000 monthly", "5000 weekly", etc.</p>
+        </div>
+        </div>
+
+        <!-- Description -->
+        <div>
+        <label class="block text-lime-100/70 mb-2">Job Description *</label>
+        <textarea name="job_description" 
+                    class="w-full bg-white/5 border border-lime-200/20 rounded-lg px-4 py-3 text-lime-100 placeholder-lime-100/50 focus:outline-none focus:border-lime-400 h-32" 
+                    placeholder="Describe the job responsibilities..." 
+                    required></textarea>
+        </div>
+
+        <!-- Requirements -->
+        <div>
+        <label class="block text-lime-100/70 mb-2">Requirements</label>
+        <textarea name="requirements" 
+                    class="w-full bg-white/5 border border-lime-200/20 rounded-lg px-4 py-3 text-lime-100 placeholder-lime-100/50 focus:outline-none focus:border-lime-400 h-24" 
+                    placeholder="List the qualifications and skills required..."></textarea>
+        </div>
+
+        <!-- Hidden -->
+        <input type="hidden" id="categoryId" name="category_id">
+
+        <!-- Buttons -->
+        <div class="flex gap-4 pt-4">
+        <button type="submit" class="bg-lime-400 hover:bg-lime-500 text-gray-900 font-bold px-8 py-3 rounded-lg transition-all duration-300 flex items-center gap-2">
+            <img src="/icons/jobmoko.png" alt="Post Job" class="w-5 h-5">
+            Post Job
+        </button>
+        <button type="button" onclick="loadDashboard()" class="bg-white/10 hover:bg-white/15 text-lime-100 px-6 py-3 rounded-lg transition-all duration-200 border border-lime-200/10">
+            Cancel
+        </button>
+        </div>
+    </form>
+    </div>
+
+    <script>
+    // Company name autofill
+    async function loadCompanyName() {
+      try {
+        const response = await fetch('/api/user-data');
+        const userData = await response.json();
+        
+        if (userData.success && userData.company_name) {
+          document.getElementById('companyName').value = userData.company_name;
+        }
+      } catch (error) {
+        console.error('Error loading company:', error);
+      }
+    }
+    // Job title autocomplete
+    let jobTitleTimeout;
+    const jobTitleInput = document.getElementById('jobTitle');
+    const jobTitleSuggestions = document.getElementById('jobTitleSuggestions');
+
+    jobTitleInput.addEventListener('input', function(e) {
+      clearTimeout(jobTitleTimeout);
+      const query = e.target.value.trim();
+      
+      if (query.length < 2) {
+        jobTitleSuggestions.classList.add('hidden');
+        return;
+      }
+      
+      jobTitleTimeout = setTimeout(async () => {
+        try {
+          const response = await fetch(`/api/job-suggestions?q=${encodeURIComponent(query)}`);
+          const suggestions = await response.json();
+          displayJobSuggestions(suggestions);
+        } catch (error) {
+          console.error('Error fetching job suggestions:', error);
+          jobTitleSuggestions.classList.add('hidden');
+        }
+      }, 300);
+    });
+
+    function displayJobSuggestions(suggestions) {
+      if (suggestions.length > 0) {
+        jobTitleSuggestions.innerHTML = suggestions.map(job => `
+          <div class="p-3 hover:bg-white/5 cursor-pointer border-b border-lime-200/10 last:border-b-0" 
+               onclick="selectJobTitle('${job.job_title.replace(/'/g, "\\'")}', ${job.id})">
+            <div class="font-medium text-lime-100">${job.job_title}</div>
+            <div class="text-xs text-lime-100/50">${job.category}</div>
+          </div>
+        `).join('');
+        jobTitleSuggestions.classList.remove('hidden');
+      } else {
+        jobTitleSuggestions.classList.add('hidden');
+      }
+    }
+
+    function selectJobTitle(title, categoryId) {
+      jobTitleInput.value = title;
+      document.getElementById('jobCategoryId').value = categoryId;
+      jobTitleSuggestions.classList.add('hidden');
+    }
+
+    // Location autocomplete
+    let locationTimeout;
+    const locationInput = document.getElementById('locationSearch');
+    const locationSuggestions = document.getElementById('locationSuggestions');
+
+    locationInput.addEventListener('input', function(e) {
+      clearTimeout(locationTimeout);
+      const query = e.target.value.trim();
+      
+      if (query.length < 2) {
+        locationSuggestions.classList.add('hidden');
+        return;
+      }
+      
+      locationTimeout = setTimeout(async () => {
+        try {
+          const response = await fetch(`/api/location-suggestions?q=${encodeURIComponent(query)}`);
+          const locations = await response.json();
+          displayLocationSuggestions(locations);
+        } catch (error) {
+          console.error('Error fetching location suggestions:', error);
+          locationSuggestions.classList.add('hidden');
+        }
+      }, 300);
+    });
+
+    function displayLocationSuggestions(locations) {
+      if (locations.length > 0) {
+        locationSuggestions.innerHTML = locations.map(loc => `
+          <div class="p-3 hover:bg-white/5 cursor-pointer border-b border-lime-200/10 last:border-b-0" 
+               onclick="selectLocation(${loc.id}, '${loc.barangay.replace(/'/g, "\\'")}', '${loc.municipality.replace(/'/g, "\\'")}')" >
+            <div class="font-medium text-lime-100">${loc.barangay}</div>
+            <div class="text-xs text-lime-100/50">${loc.municipality}</div>
+          </div>
+        `).join('');
+        locationSuggestions.classList.remove('hidden');
+      } else {
+        locationSuggestions.classList.add('hidden');
+      }
+    }
+
+    function selectLocation(locationId, barangay, municipality) {
+      locationInput.value = `${barangay}, ${municipality}`;
+      document.getElementById('locationId').value = locationId;
+      locationSuggestions.classList.add('hidden');
+    }
+
+    // Form submission - direct submit
+    document.getElementById('jobPostForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      submitBtn.innerHTML = 'Posting...';
+      submitBtn.disabled = true;
+      
+      try {
+        const jobTitleValue = document.getElementById('jobTitle').value.trim();
+        const jobCategoryId = document.getElementById('jobCategoryId').value;
+        const locationValue = document.getElementById('locationSearch').value.trim();
+        const locationIdValue = document.getElementById('locationId').value;
+        const companyName = document.getElementById('companyName').value.trim();
+        const jobType = document.querySelector('select[name="job_type"]').value;
+        const salaryRange = document.querySelector('input[name="salary_range"]').value.trim();
+        const jobDescription = document.querySelector('textarea[name="job_description"]').value.trim();
+        const requirements = document.querySelector('textarea[name="requirements"]').value.trim();
+        
+        // Validation
+        if (!jobTitleValue) {
+          alert('Please enter a job title');
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          return;
+        }
+        if (!locationValue) {
+          alert('Please enter a location');
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          return;
+        }
+        if (!companyName) {
+          alert('Please enter company name');
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          return;
+        }
+        if (!jobType) {
+          alert('Please select job type');
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          return;
+        }
+        if (!jobDescription) {
+          alert('Please enter job description');
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          return;
+        }
+        
+        // Build form data
+        const formData = {
+          job_title: jobTitleValue,
+          company_name: companyName,
+          location_id: locationIdValue || null,
+          job_type: jobType,
+          salary_range: salaryRange,
+          job_description: jobDescription,
+          requirements: requirements,
+          category_id: jobCategoryId || null,
+          is_custom_job: !jobCategoryId,
+          is_custom_location: !locationIdValue,
+          custom_location: locationValue
+        };
+        
+        const response = await fetch('/api/jobs', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          alert('Job posted successfully!');
+          document.getElementById('jobPostForm').reset();
+          document.getElementById('jobCategoryId').value = '';
+          document.getElementById('locationId').value = '';
+          loadDashboard();
+        } else {
+          alert('Error: ' + result.message);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Network error. Please try again.');
+      } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function() {
+      loadCompanyName();
+    });
+    // Close suggestion
+    document.addEventListener('click', function(e) {
+      if (!jobTitleInput.contains(e.target)) {
+        jobTitleSuggestions.classList.add('hidden');
+      }
+      if (!locationInput.contains(e.target)) {
+        locationSuggestions.classList.add('hidden');
+      }
+    });
+    </script>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interviews</title>
+    <link href="/tailwind.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div class="p-6">
+        <h1 class="text-2xl font-bold mb-4">Interviews</h1>
+        <p>Welcome to your interviews! This is a temporary page.</p>
+    </div>
+</body>
+</html>

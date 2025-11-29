@@ -1,0 +1,259 @@
+<div class="glass-card border border-lime-200/10 shadow-xl rounded-2xl p-6 lg:p-8 text-lime-100">
+  <h2 class="text-2xl font-semibold mb-6">Job Posts & Applications</h2>
+  
+  <!-- Tabs -->
+  <div class="flex gap-4 mb-6 border-b border-lime-200/10">
+    <button id="appsJobsTab" 
+            onclick="applicationsShowTab('jobs')" 
+            class="px-6 py-3 font-medium transition-all duration-200 border-b-2 border-transparent hover:border-lime-400">
+      My Job Posts
+    </button>
+    <button id="appsApplicationsTab" 
+            onclick="applicationsShowTab('applications')" 
+            class="px-6 py-3 font-medium transition-all duration-200 border-b-2 border-transparent hover:border-lime-400">
+      Applications
+    </button>
+  </div>
+  <!-- Jobs Tab Content -->
+  <div id="appsJobsContent" class="hidden">
+    <div class="flex justify-between items-center mb-4">
+      <p class="text-lime-100/70">Total Jobs: <span id="totalJobsCount" class="text-lime-400 font-bold">0</span></p>
+      <button onclick="loadPostJob()" class="bg-lime-400 hover:bg-lime-500 text-gray-900 font-bold px-4 py-2 rounded-lg transition-all duration-200 flex items-center gap-2">
+        <img src="/icons/jobmoko.png" alt="Post" class="w-4 h-4">
+        Post New Job
+      </button>
+    </div>
+    <!-- Loading State -->
+    <div id="jobsLoading" class="text-center py-8">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-lime-400 mx-auto"></div>
+      <p class="text-lime-100/50 mt-4">Loading jobs...</p>
+    </div>
+    <div id="jobsList" class="hidden space-y-4">
+    </div>
+    <!-- Empty State -->
+    <div id="jobsEmpty" class="hidden text-center py-12">
+      <img src="/icons/jobmoko.png" alt="No Jobs" class="w-16 h-16 mx-auto mb-4 opacity-50">
+      <h3 class="text-xl font-semibold mb-2">No Job Posts Yet</h3>
+      <p class="text-lime-100/70 mb-6">Start by posting your first job opening</p>
+      <button onclick="loadPostJob()" class="bg-lime-400 hover:bg-lime-500 text-gray-900 font-bold px-6 py-3 rounded-lg transition-all duration-200">
+        Post Your First Job
+      </button>
+    </div>
+  </div>
+  <!-- Applications Tab Content -->
+<div id="appsApplicationsContent" class="hidden space-y-4">
+  <h2 class="text-xl font-semibold text-lime-100">Applications</h2>
+  <!-- Sample Application Item -->
+  <div class="bg-white/5 border border-lime-200/10 rounded-lg p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="text-lime-100 font-medium text-lg">Kent Manalo</h3>
+        <p class="text-lime-100/60 text-sm">Household Helper</p>
+      </div>
+
+      <span class="px-3 py-1 text-xs rounded-full bg-yellow-400/20 text-yellow-300">
+        Pending
+      </span>
+    </div>
+
+    <p class="text-xs text-lime-100/50 mt-2">Applied: Jan 3, 2025</p>
+
+    <div class="flex gap-2 mt-4">
+      <button class="flex-1 bg-lime-400/20 hover:bg-lime-400/30 text-lime-100 px-3 py-2 rounded-md transition">
+        View Details
+      </button>
+
+      <button class="bg-white/10 hover:bg-white/20 text-lime-100 px-3 py-2 rounded-md transition">
+        📄 Resume
+      </button>
+    </div>
+  </div>
+  <!-- Sample Application Item-->
+  <div class="bg-white/5 border border-lime-200/10 rounded-lg p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="text-lime-100 font-medium text-lg">Goldie Lane</h3>
+        <p class="text-lime-100/60 text-sm">Cook</p>
+      </div>
+
+      <span class="px-3 py-1 text-xs rounded-full bg-blue-400/20 text-blue-300">
+        Reviewed
+      </span>
+    </div>
+
+    <p class="text-xs text-lime-100/50 mt-2">Applied: Jan 2, 2025</p>
+
+    <div class="flex gap-2 mt-4">
+      <button class="flex-1 bg-lime-400/20 hover:bg-lime-400/30 text-lime-100 px-3 py-2 rounded-md transition">
+        View Details
+      </button>
+
+      <button class="bg-white/10 hover:bg-white/20 text-lime-100 px-3 py-2 rounded-md transition">
+        Resume
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Initialize applications page
+function initializeApplicationsPage() {
+  console.log('Initializing applications page...');
+  applicationsShowTab('jobs');
+  loadEmployerJobs();
+}
+// Tab switching
+function applicationsShowTab(tab) {
+  const jobsTab = document.getElementById('appsJobsTab');
+  const appsTab = document.getElementById('appsApplicationsTab');
+  const jobsContent = document.getElementById('appsJobsContent');
+  const appsContent = document.getElementById('appsApplicationsContent');
+  
+  // Reset all tabs
+  jobsTab.classList.remove('border-lime-400', 'text-lime-400');
+  appsTab.classList.remove('border-lime-400', 'text-lime-400');
+  jobsContent.classList.add('hidden');
+  appsContent.classList.add('hidden');
+  
+  // Show selected tab
+  if (tab === 'jobs') {
+    jobsTab.classList.add('border-lime-400', 'text-lime-400');
+    jobsContent.classList.remove('hidden');
+  } else {
+    appsTab.classList.add('border-lime-400', 'text-lime-400');
+    appsContent.classList.remove('hidden');
+  }
+}
+
+// Load employer's jobs
+async function loadEmployerJobs() {
+  const loading = document.getElementById('jobsLoading');
+  const jobsList = document.getElementById('jobsList');
+  const jobsEmpty = document.getElementById('jobsEmpty');
+  const totalCount = document.getElementById('totalJobsCount');
+  
+  // Show loading
+  loading.classList.remove('hidden');
+  jobsList.classList.add('hidden');
+  jobsEmpty.classList.add('hidden');
+  
+  try {
+    const response = await fetch('/api/employer/jobs');
+    const data = await response.json();
+    
+    if (data.success && data.jobs.length > 0) {
+      // Update count
+      totalCount.textContent = data.jobs.length;
+  
+      // Build jobs 
+      const jobsHTML = data.jobs.map(job => {
+        const location = job.custom_location || (job.barangay ? `${job.barangay}, ${job.municipality}` : 'Not specified');
+        const statusClass = job.is_active ? 'bg-green-400/20 text-green-300' : 'bg-red-400/20 text-red-300';
+        const statusText = job.is_active ? 'Active' : 'Inactive';
+        const postedDate = new Date(job.created_at).toLocaleDateString('en-US', { 
+          year: 'numeric', 
+          month: 'short', 
+          day: 'numeric' 
+        });
+        
+        return `
+          <div class="bg-white/5 border border-lime-200/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-200">
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex-1">
+                <h3 class="text-xl font-semibold text-lime-100 mb-2">${job.job_title}</h3>
+                <p class="text-lime-100/70 text-sm mb-1">
+                  <img src="/icons/employer.png" class="w-4 h-4 inline mr-1" alt="">
+                  ${job.company_name}
+                </p>
+                <p class="text-lime-100/50 text-sm">
+                   ${location}
+                </p>
+              </div>
+              <span class="${statusClass} px-3 py-1 rounded-full text-xs font-medium">
+                ${statusText}
+              </span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mb-4 text-sm">
+              <div>
+                <p class="text-lime-100/50">Job Type</p>
+                <p class="text-lime-100 font-medium">${job.job_type}</p>
+              </div>
+              <div>
+                <p class="text-lime-100/50">Salary</p>
+                <p class="text-lime-100 font-medium">${job.salary_range || 'Negotiable'}</p>
+              </div>
+              <div>
+                <p class="text-lime-100/50">Posted</p>
+                <p class="text-lime-100 font-medium">${postedDate}</p>
+              </div>
+              <div>
+                <p class="text-lime-100/50">Applications</p>
+                <p class="text-lime-400 font-bold">${job.application_count || 0}</p>
+              </div>
+            </div>
+            
+            <div class="flex gap-2">
+              <button onclick="viewJobDetails(${job.id})" 
+                      class="flex-1 bg-lime-400/20 hover:bg-lime-400/30 text-lime-100 px-4 py-2 rounded-lg transition-all duration-200 flex items-center justify-center gap-2">
+                <img src="/icons/viewapplication.png" class="w-4 h-4" alt="">
+                View Details
+              </button>
+              <button onclick="editJob(${job.id})" 
+                      class="bg-white/10 hover:bg-white/20 text-lime-100 px-4 py-2 rounded-lg transition-all duration-200">
+                ✏️ Edit
+              </button>
+              <button onclick="toggleJobStatus(${job.id}, ${job.is_active})" 
+                      class="bg-white/10 hover:bg-white/20 text-lime-100 px-4 py-2 rounded-lg transition-all duration-200">
+                ${job.is_active ? '⏸️' : '▶️'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      jobsList.innerHTML = jobsHTML;
+      jobsList.classList.remove('hidden');
+    } else {
+      totalCount.textContent = '0';
+      jobsEmpty.classList.remove('hidden');
+    }
+  } catch (error) {
+    console.error('Error loading jobs:', error);
+    jobsList.innerHTML = `
+      <div class="text-center py-8 text-red-400">
+        <p>Error loading jobs. Please try again.</p>
+        <button onclick="loadEmployerJobs()" class="mt-4 bg-lime-400 hover:bg-lime-500 text-gray-900 px-4 py-2 rounded-lg">
+          Retry
+        </button>
+      </div>
+    `;
+    jobsList.classList.remove('hidden');
+  } finally {
+    loading.classList.add('hidden');
+  }
+}
+
+// View job details placeholder
+function viewJobDetails(jobId) {
+  alert(`View details for job #${jobId} - Feature coming soon!`);
+}
+
+// Edit job (placeholder)
+function editJob(jobId) {
+  alert(`Edit job #${jobId} - Feature coming soon!`);
+}
+
+// Toggle job active status placeholder
+function toggleJobStatus(jobId, currentStatus) {
+  const action = currentStatus ? 'deactivate' : 'activate';
+  if (confirm(`Are you sure you want to ${action} this job posting?`)) {
+    alert(`Toggle status for job #${jobId} - Feature coming soon!`);
+  }
+}
+// Auto-initialize when loaded
+if (typeof initializeApplicationsPage === 'function') {
+  initializeApplicationsPage();
+}
+</script>
